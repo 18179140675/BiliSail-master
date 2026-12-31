@@ -186,9 +186,8 @@ final class _VideoSurfaceState extends State<VideoSurface> {
       if (output == null) {
         return const ColoredBox(color: Color(0xFF000000));
       }
-      final surface = VideoCompositionScope.of(
-        context,
-      ).buildVideoSurface(context, output);
+      final surface = VideoCompositionScope.of(context)
+          .buildVideoSurface(context, output);
       // Text-only mode still lays out and presents the surface so readiness,
       // audio start and playback progress are unaffected; only the pixels are
       // hidden underneath the danmaku, subtitle and control layers.
