@@ -432,7 +432,10 @@ jobs:
           BILISAIL_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BILISAIL_MUX_CACHE: 'true'
           BILI_MUX_MSYS_ROOT: ${{ steps.windows-mux-retry.outputs.msys2-location || steps.windows-mux.outputs.msys2-location }}
-          ANDROID_PREVIEW_SIGNING: ${{ (matrix.target == 'android-arm64' || matrix.target == 'android-armv7') && github.event_name == 'pull_request' }}
+          # Without configured release signing secrets, fall back to the
+          # temporary debug key so personal/preview builds can still produce an
+          # installable APK. Real keystore secrets keep the strict release path.
+          ANDROID_PREVIEW_SIGNING: ${{ (matrix.target == 'android-arm64' || matrix.target == 'android-armv7') && (github.event_name == 'pull_request' || secrets.ANDROID_KEYSTORE_BASE64 == '') }}
           ANDROID_KEYSTORE_BASE64: ${{ (matrix.target == 'android-arm64' || matrix.target == 'android-armv7') && github.event_name != 'pull_request' && secrets.ANDROID_KEYSTORE_BASE64 || '' }}
           ANDROID_KEYSTORE_PASSWORD: ${{ (matrix.target == 'android-arm64' || matrix.target == 'android-armv7') && github.event_name != 'pull_request' && secrets.ANDROID_KEYSTORE_PASSWORD || '' }}
           ANDROID_KEY_ALIAS: ${{ (matrix.target == 'android-arm64' || matrix.target == 'android-armv7') && github.event_name != 'pull_request' && secrets.ANDROID_KEY_ALIAS || '' }}
